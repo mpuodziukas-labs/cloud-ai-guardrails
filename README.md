@@ -2,6 +2,8 @@
 
 Proves: an offline checker of Terraform plan JSON enforces eight guardrails on AWS Bedrock and Azure OpenAI workloads and fails closed on unreadable, unknown or missing values and on expired or incomplete waivers. Verify in 60s: `python3 evaluate.py`
 
+Result: `bash run.sh` prints `mutants: 20/20 killed`.
+
 All plan files in this repo are hand-written and synthetic. No real account, tenant, key or person appears in them.
 
 ## The problem
