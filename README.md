@@ -2,6 +2,8 @@
 
 Proves: an offline checker of Terraform plan JSON enforces eight guardrails on AWS Bedrock and Azure OpenAI workloads and fails closed on unreadable, unknown or missing values and on expired or incomplete waivers. Verify in 60s: `python3 evaluate.py`
 
+Requirements: Python 3, pytest.
+
 Result: `bash run.sh` prints `mutants: 20/20 killed`.
 
 All plan files in this repo are hand-written and synthetic. No real account, tenant, key or person appears in them.
@@ -24,6 +26,14 @@ bash run.sh                                           # table, pytest, mutants (
 ```
 
 Input is the output of `terraform show -json <planfile>`. Standard library only, Python 3.9 or newer, no network, no install step for the checker. The tests need pytest.
+
+The last line of the evaluator output:
+
+<!-- results:start -->
+```text
+cases: 26/26 match
+```
+<!-- results:end -->
 
 A waiver file looks like this:
 
