@@ -14,6 +14,14 @@ AI workloads reach the cloud through a few settings that are easy to get wrong i
 
 The harder failure is the quiet pass. A plan value that is unknown until apply, a missing attribute, or a malformed policy can make a naive checker report nothing wrong. This checker treats each of those as a finding with a reason.
 
+## Quickstart
+
+```sh
+make test
+```
+
+`make selftest` runs the planted-bug check: each planted bug must make the tests fail.
+
 ## Run it
 
 ```
