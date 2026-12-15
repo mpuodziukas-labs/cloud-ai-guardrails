@@ -1,6 +1,6 @@
 # cloud-ai-guardrails
 
-Proves: an offline checker of Terraform plan JSON enforces eight guardrails on AWS Bedrock and Azure OpenAI workloads and fails closed on unreadable, unknown or missing values and on expired or incomplete waivers. Verify in 60s: `python3 evaluate.py`
+Shows: an offline checker of Terraform plan JSON enforces eight guardrails on AWS Bedrock and Azure OpenAI workloads and fails closed on unreadable, unknown or missing values and on expired or incomplete waivers. Run it in 60s: `python3 evaluate.py`
 
 Requirements: Python 3, pytest.
 
