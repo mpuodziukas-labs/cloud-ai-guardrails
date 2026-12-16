@@ -1,6 +1,28 @@
 # cloud-ai-guardrails
 
-Shows: an offline checker of Terraform plan JSON enforces eight guardrails on AWS Bedrock and Azure OpenAI workloads and fails closed on unreadable, unknown or missing values and on expired or incomplete waivers. Run it in 60s: `python3 evaluate.py`
+Shows: an offline checker of Terraform plan JSON enforces eight guardrails on AWS Bedrock and Azure OpenAI workloads. It fails closed on unreadable, unknown or missing values and on expired or incomplete waivers. Run it in 60s: `python3 evaluate.py`
+
+<!-- if-then:begin sha=4fbcebeb -->
+Fails a Terraform plan for an AI service when it breaks a guardrail rule.
+
+| if | then | expect |
+|---|---|---|
+| you want to see the bundled planted case aws_iam_bedrock_star fail rule GR006 | run `python3 guardrails.py cases/aws_iam_bedrock_star/plan.json` | exit 1, last lines below |
+
+```text
+| rule | name | NIST SP 800-53 Rev. 5 | NIST AI RMF | OWASP LLM Top 10 2025 |
+|---|---|---|---|---|
+| GR006 | LEAST_PRIVILEGE_IAM | AC-6 | GOVERN 1.4 | LLM06 |
+checks: 11, findings: 1, waived: 0
+result: FAIL
+```
+
+| caught | limit |
+|---|---|
+| 1 finding: GR006 critical on aws_iam_policy.invoke (grants bedrock:*); 11 checks run; result FAIL | Reads a plan, not live cloud state, so console changes after apply are invisible; secret detection is heuristic. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
 
 Requirements: Python 3, pytest.
 
@@ -10,7 +32,7 @@ All plan files in this repo are hand-written and synthetic. No real account, ten
 
 ## The problem
 
-AI workloads reach the cloud through a few settings that are easy to get wrong in code review: is the model endpoint public, are static keys still on, is the data key customer-managed, is anyone logging calls, does the IAM policy allow every model. A reviewer reading a pull request misses these. A checker that reads the Terraform plan can catch them before apply, with no cloud credentials.
+AI workloads reach the cloud through a few settings that are easy to get wrong in code review. Is the model endpoint public? Are static keys still on? Is the data key customer-managed? Is anyone logging calls? Does the IAM policy allow every model? A reviewer reading a pull request misses these. A checker that reads the Terraform plan can catch them before apply, with no cloud credentials.
 
 The harder failure is the quiet pass. A plan value that is unknown until apply, a missing attribute, or a malformed policy can make a naive checker report nothing wrong. This checker treats each of those as a finding with a reason.
 
@@ -97,7 +119,7 @@ The mapping is the author's reading. NIST 800-53 entries are control ids only; t
 
 ## Honesty
 
-The plan files are synthetic, hand-written for this repo. No language model runs in the loop: the checker and the evaluator import only the Python standard library and open no network connection. The expected results sit beside the cases the checks are scored against, so the match count is a consistency check and not a claim that the checks generalize. The key-shaped string in the hardcoded key case is a test fixture, not a secret. Nothing here was run against production data.
+The plan files are synthetic, hand-written for this repo. No language model runs in the loop: the checker and the evaluator import only the Python standard library and open no network connection. The expected results sit beside the cases the checks are scored against. So the match count is a consistency check and not a claim that the checks generalize. The key-shaped string in the hardcoded key case is a test fixture, not a secret. Nothing here was run against production data.
 
 ## Limitations
 

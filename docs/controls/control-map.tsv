@@ -1,0 +1,4 @@
+framework	control_id	gate	title
+NIST-800-53r5	CM-6	oracle	Configuration Settings
+NIST-800-53r5	AC-6	oracle	Least Privilege
+NIST-800-53r5	SA-11	mutants	Developer Testing and Evaluation
